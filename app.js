@@ -88,9 +88,9 @@ async function iniciar() {
     const res = await fetch('productos.json'); // AJAX
     if (!res.ok) throw new Error(res.status);
     productos = await res.json();
-    // Usa 1.jpg, 2.jpg...; si falta alguna, muestra la ilustración
+    // Usa las fotos de la carpeta imagenes; si falta alguna, muestra la ilustración
     if ($('#productos')) await Promise.all(productos.map(p => new Promise(listo => {
-      const archivo = p.foto || p.id + '.jpg', prueba = new Image();
+      const archivo = 'imagenes/' + (p.foto || p.id + '.jpg'), prueba = new Image();
       p.src = arte[p.id - 1];
       prueba.onload = () => { p.src = archivo; listo(); };
       prueba.onerror = listo;
@@ -113,7 +113,7 @@ document.addEventListener('click', e => {
   if (paso) $('#galeria').scrollBy({ left: paso * $('#galeria').clientWidth * 0.7, behavior: 'smooth' });
 });
 
-// Ilustraciones (o tu foto, con "foto": "archivo.jpg" en productos.json)
+// Fotos de productos guardadas en la carpeta imagenes
 function ponerFotos() {
   productos.forEach(p => p.icono = `<img class="mini" alt="" src="${p.src}">`);
   document.querySelectorAll('[data-foto]').forEach(caja => {
